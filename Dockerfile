@@ -30,7 +30,8 @@ ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 COPY --from=builder /build/dist/caikit_nlp*.whl /tmp/
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install /tmp/caikit_nlp*.whl && \
-    rm /tmp/caikit_nlp*.whl
+    rm /tmp/caikit_nlp*.whl  &&  \
+    pip install fastapi>=0.115.4
 
 COPY LICENSE /opt/caikit/
 COPY README.md /opt/caikit/
